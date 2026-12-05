@@ -199,7 +199,7 @@ page {
     # Navigation
     5 = HMENU
     5 {
-      wrap = <nav style="background:#2F99A4;padding:12px 20px;display:flex;gap:20px;flex-wrap:wrap;align-items:center"><strong style="color:white;margin-right:20px;font-size:1.1em">[n] Contexts Demo</strong>|</nav>
+      wrap = <nav style="background:#2563EB;padding:12px 20px;display:flex;gap:20px;flex-wrap:wrap;align-items:center"><strong style="color:white;margin-right:20px;font-size:1.1em">Contexts Demo</strong>|</nav>
       1 = TMENU
       1 {
         NO {
@@ -233,13 +233,13 @@ page {
   headerData.10 = TEXT
   headerData.10.value (
 <style>
-body { font-family: "Open Sans", -apple-system, sans-serif; margin: 0; padding: 0; background: #f8f9fa; color: #333; }
-h1, h2, h3 { font-family: "Raleway", sans-serif; }
+body { font-family: "IBM Plex Sans", system-ui, sans-serif; margin: 0; padding: 0; background: #F5F3EE; color: #15171C; }
+h1, h2, h3 { font-family: Manrope, "Helvetica Neue", Arial, sans-serif; }
 .ce-textpic, .ce-text, .ce-html { margin-bottom: 20px; }
 .frame-default { margin-bottom: 20px; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   )
 }
 ')
@@ -253,8 +253,8 @@ ON DUPLICATE KEY UPDATE config=VALUES(config), root=1;
 -- Always visible: Welcome header
 INSERT INTO tt_content (uid, pid, tstamp, crdate, deleted, hidden, CType, colPos, header, bodytext, sorting, tx_contexts_enable, tx_contexts_disable)
 VALUES (1, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), 0, 0, 'html', 0, '', '
-<div style="background:linear-gradient(135deg,#2F99A4 0%,#247a83 100%);color:white;padding:50px 30px;border-radius:12px;margin-bottom:30px">
-  <h1 style="margin:0 0 10px 0;font-size:2.2em;font-family:Raleway,sans-serif">Contexts Extension Demo</h1>
+<div style="background:#2563EB;color:white;padding:50px 30px;border-radius:4px;margin-bottom:30px">
+  <h1 style="margin:0 0 10px 0;font-size:2.2em;font-family:Manrope,sans-serif">Contexts Extension Demo</h1>
   <p style="margin:0;opacity:0.9;font-size:1.15em">This page demonstrates context-dependent content visibility. Try adding <code style="background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:4px">?debug=1</code> to the URL to reveal hidden content.</p>
 </div>
 ', 128, '', '')
@@ -263,8 +263,8 @@ ON DUPLICATE KEY UPDATE bodytext=VALUES(bodytext), tx_contexts_enable='', tx_con
 -- Always visible: Active contexts indicator
 INSERT INTO tt_content (uid, pid, tstamp, crdate, deleted, hidden, CType, colPos, header, bodytext, sorting, tx_contexts_enable, tx_contexts_disable)
 VALUES (2, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), 0, 0, 'html', 0, '', '
-<div style="background:white;border-radius:8px;padding:25px;box-shadow:0 2px 4px rgba(0,0,0,0.08);margin-bottom:20px">
-  <h2 style="color:#2F99A4;margin-top:0;border-bottom:2px solid #2F99A4;padding-bottom:10px">Active Contexts</h2>
+<div style="background:white;border-radius:4px;padding:25px;margin-bottom:20px">
+  <h2 style="color:#2563EB;margin-top:0;border-bottom:2px solid #2563EB;padding-bottom:10px">Active Contexts</h2>
   <p>The contexts extension evaluates conditions on every request. Contexts that match your current request are <strong>active</strong> and control what you see.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:15px">
     <div style="background:#e8f5e9;padding:12px;border-radius:6px;border-left:4px solid #4caf50">
@@ -346,8 +346,8 @@ ON DUPLICATE KEY UPDATE bodytext=VALUES(bodytext), tx_contexts_enable='5', tx_co
 -- Always visible: Configuration reference
 INSERT INTO tt_content (uid, pid, tstamp, crdate, deleted, hidden, CType, colPos, header, bodytext, sorting, tx_contexts_enable, tx_contexts_disable)
 VALUES (7, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), 0, 0, 'html', 0, '', '
-<div style="background:white;border-radius:8px;padding:25px;box-shadow:0 2px 4px rgba(0,0,0,0.08);margin-bottom:20px">
-  <h2 style="color:#2F99A4;margin-top:0;border-bottom:2px solid #2F99A4;padding-bottom:10px">Try It Yourself</h2>
+<div style="background:white;border-radius:4px;padding:25px;margin-bottom:20px">
+  <h2 style="color:#2563EB;margin-top:0;border-bottom:2px solid #2563EB;padding-bottom:10px">Try It Yourself</h2>
   <table style="width:100%;border-collapse:collapse;margin-top:15px">
     <thead>
       <tr style="background:#f5f5f5">
@@ -374,10 +374,10 @@ ON DUPLICATE KEY UPDATE bodytext=VALUES(bodytext), tx_contexts_enable='', tx_con
 
 INSERT INTO tt_content (uid, pid, tstamp, crdate, deleted, hidden, CType, colPos, header, bodytext, sorting, tx_contexts_enable, tx_contexts_disable)
 VALUES (10, 2, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), 0, 0, 'html', 0, '', '
-<div style="background:white;border-radius:8px;padding:30px;box-shadow:0 2px 4px rgba(0,0,0,0.08);margin-bottom:20px">
-  <h1 style="color:#2F99A4;margin-top:0">How the Contexts Extension Works</h1>
+<div style="background:white;border-radius:4px;padding:30px;margin-bottom:20px">
+  <h1 style="color:#2563EB;margin-top:0">How the Contexts Extension Works</h1>
 
-  <h2 style="color:#585961;margin-top:30px">1. Define Contexts</h2>
+  <h2 style="color:#15171C;margin-top:30px">1. Define Contexts</h2>
   <p>Create context records in the TYPO3 backend. Each context has a <strong>type</strong> that determines how it evaluates:</p>
   <ul style="line-height:2">
     <li><strong>IP Address</strong> - Match visitor IPs (e.g., office network)</li>
@@ -388,18 +388,18 @@ VALUES (10, 2, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), 0, 0, 'html', 0, '', '
     <li><strong>Combination</strong> - Logical AND/OR of other contexts</li>
   </ul>
 
-  <h2 style="color:#585961;margin-top:30px">2. Assign to Content</h2>
+  <h2 style="color:#15171C;margin-top:30px">2. Assign to Content</h2>
   <p>Each page and content element gets <strong>Enable in contexts</strong> and <strong>Disable in contexts</strong> fields. Assign contexts to control visibility:</p>
   <div style="background:#f5f5f5;padding:15px;border-radius:6px;font-family:monospace;margin:15px 0">
-    Page "Debug Dashboard" → Enable in contexts: <span style="color:#2F99A4">Debug Mode</span><br>
-    Content "Mobile CTA" → Enable in contexts: <span style="color:#2F99A4">Mobile Device</span><br>
+    Page "Debug Dashboard" → Enable in contexts: <span style="color:#2563EB">Debug Mode</span><br>
+    Content "Mobile CTA" → Enable in contexts: <span style="color:#2563EB">Mobile Device</span><br>
     Content "Admin Panel" → Disable in contexts: <span style="color:#e65100">External visitors</span>
   </div>
 
-  <h2 style="color:#585961;margin-top:30px">3. Automatic Filtering</h2>
+  <h2 style="color:#15171C;margin-top:30px">3. Automatic Filtering</h2>
   <p>The extension adds <strong>QueryRestrictions</strong> to TYPO3\'s database layer. When a page or content is requested, the restriction automatically filters records based on active contexts. No TypoScript or Fluid changes needed.</p>
 
-  <h2 style="color:#585961;margin-top:30px">4. Developer Integration</h2>
+  <h2 style="color:#15171C;margin-top:30px">4. Developer Integration</h2>
   <p>Beyond page/content visibility, developers can use contexts in:</p>
   <ul style="line-height:2">
     <li><strong>TypoScript conditions</strong> - <code>[context("alias") == true]</code></li>
@@ -417,7 +417,7 @@ ON DUPLICATE KEY UPDATE bodytext=VALUES(bodytext);
 
 INSERT INTO tt_content (uid, pid, tstamp, crdate, deleted, hidden, CType, colPos, header, bodytext, sorting, tx_contexts_enable, tx_contexts_disable)
 VALUES (20, 3, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), 0, 0, 'html', 0, '', '
-<div style="background:white;border-radius:8px;padding:30px;box-shadow:0 2px 4px rgba(0,0,0,0.08);margin-bottom:20px">
+<div style="background:white;border-radius:4px;padding:30px;margin-bottom:20px">
   <h1 style="color:#f57f17;margin-top:0">Debug Dashboard</h1>
   <div style="background:#fff8e1;border:1px solid #ffc107;border-radius:6px;padding:15px;margin-bottom:20px">
     <strong>This entire page is only visible when the "Debug Mode" context is active (<code>?debug=1</code>).</strong>
@@ -429,7 +429,7 @@ VALUES (20, 3, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), 0, 0, 'html', 0, '', '
     <li>Direct URL access without <code>?debug=1</code> returns a 404</li>
   </ul>
 
-  <h2 style="color:#585961;margin-top:30px">Context Configuration</h2>
+  <h2 style="color:#15171C;margin-top:30px">Context Configuration</h2>
   <p>The Debug Mode context is configured as:</p>
   <div style="background:#f5f5f5;padding:15px;border-radius:6px;font-family:monospace">
     Type: GET Parameter<br>
@@ -448,7 +448,7 @@ ON DUPLICATE KEY UPDATE bodytext=VALUES(bodytext);
 
 INSERT INTO tt_content (uid, pid, tstamp, crdate, deleted, hidden, CType, colPos, header, bodytext, sorting, tx_contexts_enable, tx_contexts_disable)
 VALUES (30, 4, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), 0, 0, 'html', 0, '', '
-<div style="background:white;border-radius:8px;padding:30px;box-shadow:0 2px 4px rgba(0,0,0,0.08);margin-bottom:20px">
+<div style="background:white;border-radius:4px;padding:30px;margin-bottom:20px">
   <h1 style="color:#1565c0;margin-top:0">Internal Tools</h1>
   <div style="background:#e3f2fd;border:1px solid #2196f3;border-radius:6px;padding:15px;margin-bottom:20px">
     <strong>This page is only accessible from the internal network.</strong>
@@ -460,7 +460,7 @@ VALUES (30, 4, UNIX_TIMESTAMP(), UNIX_TIMESTAMP(), 0, 0, 'html', 0, '', '
     <li>On a production server, only office/VPN users would see this page</li>
   </ul>
 
-  <h2 style="color:#585961;margin-top:30px">Real-World Use Cases</h2>
+  <h2 style="color:#15171C;margin-top:30px">Real-World Use Cases</h2>
   <ul style="line-height:2">
     <li>Admin tools only accessible from the office network</li>
     <li>Staging content previews for internal reviewers</li>
