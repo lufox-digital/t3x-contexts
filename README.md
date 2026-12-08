@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 <p align="center">
   <a href="https://www.lufox.de/">
-    <img src="Resources/Public/Icons/Extension.svg" alt="Netresearch" width="80" height="80">
+    <img src="Resources/Public/Icons/Extension.svg" alt="Lufox Digital GmbH" width="80" height="80">
   </a>
 </p>
 
