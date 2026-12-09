@@ -10,6 +10,27 @@ Releases before the switch keep their original format below.
 
 ## [Unreleased]
 
+## [5.2.0] - 2026-12-09
+
+### Added
+
+- PHP 8.6 is supported: `ext_emconf.php` allows PHP 8.2 to 8.6, and CI tests PHP 8.6.
+
+### Changed
+
+- `ext_emconf.php` and `composer.json` name Lufox Digital GmbH as the author company (homepage https://www.lufox.de/), so TER shows Lufox Digital GmbH; the `composer.json` homepage and support links point to `lufox-digital/t3x-contexts`.
+- References to reusable workflows, container images, Renovate presets and the GitHub API name the renamed organisation `lufox-digital`.
+- The extension icon is the Lufox head in white on the blue Lufox tile, and its title names the extension and Lufox Digital GmbH. It replaces the Netresearch logo.
+- The DDEV landing page uses the Lufox design: Lufox palette, Manrope and IBM Plex fonts, the Lufox logo and the Lufox Digital GmbH footer with Impressum and Datenschutz links. The demo site that `ddev create-demo-content` builds uses the Lufox palette and the Manrope and IBM Plex fonts.
+- The copyright lines in the file headers of test fixtures name Lufox Digital GmbH.
+- The OpenSSF Scorecard badge and viewer link point to `lufox-digital`, where the current Scorecard results are published.
+- `Build/Scripts/verify-harness.sh` is re-synced with `verify-harness.sh` from agent-harness-skill v1.11.2. The CaptainHook check reads `composer.json` as JSON and counts a permitted `captainhook/hook-installer` unless `composer.lock` or the installed-package list lacks it, the platform comes from the origin remote's host when neither `PLATFORM` nor a CI variable (`GITHUB_ACTIONS`, `GITLAB_CI`) names it, and the shipped-checkpoint check finds the runner in GitLab `include: local` files and `.gitea/workflows` but not in comments.
+- `Build/Scripts/verify-harness.sh` is re-synced with the agent-harness skill's current `verify-harness.sh`. Level 3 now also reports a missing `.harness/checkpoints.yml` (a warning, or a failure when a CI job runs `run-shipped-checkpoints`) and counts an enabled `captainhook/hook-installer` plugin as git-hook auto-setup.
+
+### Removed
+
+- The `CLAUDE.md` files (symlinks to `AGENTS.md`) are no longer in the repository or the release archive. `AGENTS.md` is the only agent instruction file.
+
 # 5.1.1
 
 ## Bug Fixes

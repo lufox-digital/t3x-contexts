@@ -1,1 +1,0 @@
-- The DDEV landing page uses the Lufox design: Lufox palette, Manrope and IBM Plex fonts, the Lufox logo and the Lufox Digital GmbH footer with Impressum and Datenschutz links. The demo site that `ddev create-demo-content` builds uses the Lufox palette and the Manrope and IBM Plex fonts.
