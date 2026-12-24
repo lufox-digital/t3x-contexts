@@ -245,6 +245,8 @@ Full documentation available at [docs.typo3.org](https://docs.typo3.org/p/netres
 
 This project is licensed under the [AGPL-3.0-or-later](LICENSE).
 
+The Lufox icon at `Resources/Public/Icons/Extension.svg` is distributed under the license of the extension, AGPL-3.0-or-later. Lufox and its logo are trademarks of Lufox Digital GmbH; the license grants no trademark rights.
+
 ## Credits
 
 Developed and maintained by [Lufox Digital GmbH](https://www.lufox.de/).
