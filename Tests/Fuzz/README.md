@@ -10,7 +10,7 @@ Fuzz testing generates random or mutated inputs to find crashes, memory exhausti
 
 There are two kinds of fuzz tests here:
 
-- `ContextInputFuzzTest.php` is a PHPUnit test. It feeds the seed corpus and inputs generated from a fixed seed into the combination expression evaluator, the domain matching and the IP range comparison, and it fails on any exception, warning or notice that the code does not document. The `fuzz` job of `.github/workflows/checks.yml` runs it on every pull request (the shared `fuzz.yml` workflow runs the `Fuzz` testsuite of `Build/phpunit.xml`).
+- `ContextInputFuzzTest.php` is a PHPUnit test. It feeds the seed corpus and inputs generated from a fixed seed into the combination expression evaluator, the domain matching and the IP range comparison, and it fails on any exception, warning or notice that the code does not document. The `php-checks` job of `.github/workflows/checks.yml` runs it on every pull request (the shared `php-checks.yml` workflow runs the `Fuzz` testsuite of `Build/phpunit.xml`).
 - The `*Target.php` files are targets for [nikic/php-fuzzer](https://github.com/nikic/PHP-Fuzzer), a coverage-guided fuzzer for longer local runs. They are not run in CI.
 
 ## PHPUnit fuzz suite
