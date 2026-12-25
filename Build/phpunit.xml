@@ -14,7 +14,7 @@
         <testsuite name="functional">
             <directory>../Tests/Functional</directory>
         </testsuite>
-        <!-- Run by the fuzz job of checks.yml (typo3-ci-workflows fuzz.yml reads this file). -->
+        <!-- Run by the php-checks job of checks.yml (typo3-ci-workflows php-checks.yml reads this file). -->
         <testsuite name="Fuzz">
             <directory suffix="FuzzTest.php">../Tests/Fuzz</directory>
         </testsuite>
