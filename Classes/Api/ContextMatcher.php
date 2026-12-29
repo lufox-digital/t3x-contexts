@@ -34,7 +34,7 @@ class ContextMatcher
     /**
      * Singleton instance.
      */
-    protected static ?ContextMatcher $instance = null;
+    protected static ?self $instance = null;
 
     /**
      * Match results. Alias => boolean match result.
@@ -48,7 +48,7 @@ class ContextMatcher
      */
     public static function getInstance(): self
     {
-        if (!self::$instance instanceof ContextMatcher) {
+        if (!self::$instance instanceof self) {
             self::$instance = new self();
         }
 

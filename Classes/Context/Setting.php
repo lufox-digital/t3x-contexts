@@ -79,7 +79,7 @@ final readonly class Setting
         string $setting,
         array $arFlatColumns,
         array $arRow,
-    ): ?Setting {
+    ): ?self {
         $bDisabled = str_contains(
             ',' . (string) $arRow[$arFlatColumns[0]] . ',',
             ',' . $context->getUid() . ',',

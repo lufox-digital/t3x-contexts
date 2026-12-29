@@ -133,7 +133,7 @@ class LogicalExpressionEvaluator
     /**
      * Parent scope - set by @see pushScope() (that's NOT the same as getScope()).
      */
-    protected ?LogicalExpressionEvaluator $parentScope = null;
+    protected ?self $parentScope = null;
 
     /**
      * Set when a negation token was handled and
@@ -363,7 +363,7 @@ class LogicalExpressionEvaluator
         foreach ($this->tokens as $token) {
             if ($token instanceof self) {
                 $str = $token->rebuild($unshifted);
-                if ($token->parentScope instanceof LogicalExpressionEvaluator) {
+                if ($token->parentScope instanceof self) {
                     $str = '(' . $str . ')';
                 }
 
@@ -434,7 +434,7 @@ class LogicalExpressionEvaluator
     /**
      * Get the current scope (not to confuse with parent scope).
      */
-    protected function getScope(): LogicalExpressionEvaluator
+    protected function getScope(): self
     {
         if (!$this->scopeContainer instanceof stdClass || empty($this->scopeContainer->keys)) {
             // @codeCoverageIgnoreStart
@@ -471,7 +471,7 @@ class LogicalExpressionEvaluator
                 $scope = $this->getScope();
                 $this->popScope();
 
-                if (($scope->parentScope instanceof LogicalExpressionEvaluator) && (!$scope->parentScope->parentScope instanceof LogicalExpressionEvaluator)) {
+                if (($scope->parentScope instanceof self) && (!$scope->parentScope->parentScope instanceof self)) {
                     throw new LogicalExpressionEvaluatorException(
                         'Found not opened closing parentheses',
                         6590670096,
@@ -485,7 +485,7 @@ class LogicalExpressionEvaluator
                     );
                 }
 
-                if ($this->parentScope instanceof LogicalExpressionEvaluator) {
+                if ($this->parentScope instanceof self) {
                     $this->parentScope->pushToken($scope);
                 }
 
@@ -513,8 +513,8 @@ class LogicalExpressionEvaluator
                 }
 
                 if (
-                    ($this->getScope()->parentScope instanceof LogicalExpressionEvaluator)
-                    && ($this->getScope()->parentScope->parentScope instanceof LogicalExpressionEvaluator)
+                    ($this->getScope()->parentScope instanceof self)
+                    && ($this->getScope()->parentScope->parentScope instanceof self)
                 ) {
                     throw new LogicalExpressionEvaluatorException(
                         'Missing closing parentheses',
