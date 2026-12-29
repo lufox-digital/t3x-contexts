@@ -38,7 +38,7 @@ use function count;
  */
 class Container extends ArrayObject
 {
-    protected static ?Container $instance = null;
+    protected static ?self $instance = null;
 
     /**
      * The current server request.
@@ -48,9 +48,9 @@ class Container extends ArrayObject
     /**
      * Singleton accessor.
      */
-    public static function get(): Container
+    public static function get(): self
     {
-        if (!static::$instance instanceof Container) {
+        if (!static::$instance instanceof self) {
             static::$instance = new self();
         }
 
@@ -69,7 +69,7 @@ class Container extends ArrayObject
     /**
      * Set the current server request.
      */
-    public function setRequest(?ServerRequestInterface $request): Container
+    public function setRequest(?ServerRequestInterface $request): self
     {
         $this->request = $request;
 
@@ -93,7 +93,7 @@ class Container extends ArrayObject
      *
      * @codeCoverageIgnore Requires database via loadAvailable()
      */
-    public function initMatching(): Container
+    public function initMatching(): self
     {
         $this->setActive($this->match($this->loadAvailable()));
 
@@ -109,7 +109,7 @@ class Container extends ArrayObject
      *
      * @codeCoverageIgnore Requires database via loadAvailable()
      */
-    public function initAll(): Container
+    public function initAll(): self
     {
         $this->setActive($this->loadAvailable());
 
@@ -189,7 +189,7 @@ class Container extends ArrayObject
      *
      * @codeCoverageIgnore Only called from initMatching/initAll which require database
      */
-    protected function setActive(array $arContexts): Container
+    protected function setActive(array $arContexts): self
     {
         $this->exchangeArray($arContexts);
 
