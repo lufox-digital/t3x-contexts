@@ -1,3 +1,14 @@
+# 4.0.2 (2027-01-01)
+
+## Bug Fixes
+
+- Saving, pasting and importing records treats the context visibility columns like the context settings field: their submitted values are stored only when the backend user has the permission for that field. Copies keep the values of their source. If an editor without this permission imports records, the new records have no context restriction.
+
+## Technical Changes
+
+- The CI workflows call the shared workflows of the organisation under its current name, `lufox-digital`
+- Type comments and code style follow the current Rector and PHPStan versions
+
 # 4.0.1 (2026-10-07)
 
 ## Bug Fixes
