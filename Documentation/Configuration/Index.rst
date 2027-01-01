@@ -65,6 +65,11 @@ The extension adds two database columns to controlled tables:
    Comma-separated list of context UIDs that hide the record when
    active.
 
+Administrators and editors with the permission for the context settings
+field (an exclude field) can change these values. If an editor without this
+permission imports records from an export file, the new records have no
+context restriction.
+
 .. _configuration-caching:
 
 Caching Considerations
