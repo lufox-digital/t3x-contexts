@@ -94,7 +94,7 @@ class CombinationContext extends AbstractContext
                 continue;
             }
 
-            /** @var object{context: AbstractContext, matched: bool|string} $dependency */
+            /** @var object{context: AbstractContext, matched: bool|'disabled'} $dependency */
             if ($dependency->context->getAlias() !== '') {
                 $values[$dependency->context->getAlias()] = $dependency->matched;
             }

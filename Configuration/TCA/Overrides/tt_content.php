@@ -16,7 +16,9 @@ declare(strict_types=1);
 
 use Netresearch\Contexts\Api\Configuration;
 
-defined('TYPO3') || die('Access denied.');
+if (!defined('TYPO3')) {
+    die('Access denied.');
+}
 
 /**
  * TCA override for tt_content table

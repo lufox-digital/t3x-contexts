@@ -20,6 +20,7 @@ use Netresearch\Contexts\Context\Type\Combination\LogicalExpressionEvaluator;
 use Netresearch\Contexts\Context\Type\Combination\LogicalExpressionEvaluatorException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use TypeError;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
@@ -89,6 +90,20 @@ final class LogicalExpressionEvaluatorTest extends UnitTestCase
                 $e,
                 ['context1_underscore' => true, 'context2' => true],
             ],
+        ];
+    }
+
+    /**
+     * @return array<string, array{int|string}>
+     */
+    public static function valuesOtherThanMatchResults(): array
+    {
+        return [
+            'integer 1' => [1],
+            'integer 0' => [0],
+            'string 1' => ['1'],
+            'empty string' => [''],
+            'another word' => ['enabled'],
         ];
     }
 
@@ -341,6 +356,21 @@ final class LogicalExpressionEvaluatorTest extends UnitTestCase
         // Special case: 'disabled' value is treated as true (matching)
         $result = LogicalExpressionEvaluator::run('context1', ['context1' => 'disabled']);
         self::assertTrue($result);
+    }
+
+    #[Test]
+    public function evaluateNegatedDisabledContextTreatedAsMatching(): void
+    {
+        self::assertTrue(LogicalExpressionEvaluator::run('!context1', ['context1' => 'disabled']));
+    }
+
+    #[Test]
+    #[DataProvider('valuesOtherThanMatchResults')]
+    public function evaluateRefusesAValueThatIsNoMatchResult(int|string $value): void
+    {
+        $this->expectException(TypeError::class);
+
+        LogicalExpressionEvaluator::run('context1', ['context1' => $value]); // @phpstan-ignore argument.type
     }
 
     #[Test]
