@@ -104,7 +104,7 @@
         },
         "typo3/cms": {
             "extension-key": "contexts",
-            "version": "5.2.0",
+            "version": "5.2.1",
             "Package": {
                 "providesPackages": {}
             }

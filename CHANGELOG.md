@@ -10,6 +10,12 @@ Releases before the switch keep their original format below.
 
 ## [Unreleased]
 
+## [5.2.1] - 2027-01-01
+
+### Fixed
+
+- Saving, pasting and importing records treats the context visibility columns like the context settings field: their submitted values are stored only when the backend user has the permission for that field. Copies keep the values of their source. If an editor without this permission imports records, the new records have no context restriction.
+
 ## [5.2.0] - 2026-12-09
 
 ### Added
