@@ -23,6 +23,7 @@ use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
+use TYPO3\CMS\Core\Utility\MathUtility;
 
 use function array_key_exists;
 use function count;
@@ -61,6 +62,8 @@ class DataHandlerService
      *
      * The record settings column is an exclude field: this hook checks the
      * editor's permission for it, as DataHandler does for every other field.
+     * The flat columns hold the same settings and follow the same permission.
+     * DataHandler itself does not check them, as they are passthrough fields.
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function processDatamap_preProcessFieldArray(
@@ -82,12 +85,22 @@ class DataHandlerService
             return;
         }
 
+        $mayEditSettings = $this->mayEditField($reference, $table, Configuration::RECORD_SETTINGS_COLUMN);
+
         if (isset($incomingFieldArray[Configuration::RECORD_SETTINGS_COLUMN])) {
-            if ($this->mayEditField($reference, $table, Configuration::RECORD_SETTINGS_COLUMN)) {
+            if ($mayEditSettings) {
                 $this->currentSettings = (array) $incomingFieldArray[Configuration::RECORD_SETTINGS_COLUMN];
             }
 
             unset($incomingFieldArray[Configuration::RECORD_SETTINGS_COLUMN]);
+        }
+
+        if (!$mayEditSettings && !$this->isCopyOfRecord($id, $reference)) {
+            foreach (Configuration::getFlatColumns($table) as $flatColumns) {
+                foreach ((array) $flatColumns as $flatColumn) {
+                    unset($incomingFieldArray[$flatColumn]);
+                }
+            }
         }
     }
 
@@ -164,6 +177,18 @@ class DataHandlerService
         $backendUser = $reference->BE_USER;
 
         return $backendUser->isAdmin() || $backendUser->check('non_exclude_fields', $table . ':' . $field);
+    }
+
+    /**
+     * Whether DataHandler creates this record as a copy or a translation. It
+     * then takes the values from the source record, in a DataHandler of its own.
+     * They have to stay: without them the copy of a restricted record would be
+     * visible to everybody. Values that a user submits for a record to paste
+     * also arrive in a nested DataHandler, but with the uid of the new record.
+     */
+    protected function isCopyOfRecord(string $id, DataHandler $reference): bool
+    {
+        return !MathUtility::canBeInterpretedAsInteger($id) && !$reference->isOuterMostInstance();
     }
 
     /**
