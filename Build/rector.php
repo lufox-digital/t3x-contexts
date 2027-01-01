@@ -22,6 +22,7 @@ use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\Set\ValueObject\LevelSetList;
 use Rector\Set\ValueObject\SetList;
 use Ssch\TYPO3Rector\CodeQuality\General\InjectMethodToConstructorInjectionRector;
+use Ssch\TYPO3Rector\Notifications\Christmas2026;
 use Ssch\TYPO3Rector\Set\Typo3LevelSetList;
 use Ssch\TYPO3Rector\Set\Typo3SetList;
 
@@ -64,6 +65,9 @@ return static function (RectorConfig $rectorConfig): void {
 
     // Skip some rules that may cause issues or require manual review
     $rectorConfig->skip([
+        // Prints a donation request and ends Rector with exit code 1, checks no code
+        Christmas2026::class,
+
         // Skip constructor promotion - keep explicit property declarations for clarity
         ClassPropertyAssignToConstructorPromotionRector::class,
 

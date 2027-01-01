@@ -22,7 +22,9 @@ use Netresearch\Contexts\Context\Type\IpContext;
 use Netresearch\Contexts\Context\Type\QueryParameterContext;
 use Netresearch\Contexts\Context\Type\SessionContext;
 
-defined('TYPO3') || die('Access denied.');
+if (!defined('TYPO3')) {
+    die('Access denied.');
+}
 
 /**
  * TCA override for tx_contexts_contexts table

@@ -141,6 +141,7 @@ class LogicalExpressionEvaluator
     /**
      * Shortcut to instantiate, tokenize, parse and evaluate
      *
+     * @param array<array-key, bool|'disabled'> $values See evaluate()
      *
      * @throws LogicalExpressionEvaluatorException
      */
@@ -266,6 +267,9 @@ class LogicalExpressionEvaluator
     /**
      * Evalute the tokenized and parsed expression with the
      * provided values
+     *
+     * @param array<array-key, bool|'disabled'> $values Match result per context alias or UID. A disabled
+     *                                                  context counts as matching.
      *
      * @throws LogicalExpressionEvaluatorException
      */
