@@ -22,6 +22,7 @@ use Netresearch\Contexts\Api\Configuration;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
+use TYPO3\CMS\Core\Utility\MathUtility;
 
 /**
  * Class for TCEmain-hooks: Capture incoming default and record settings
@@ -53,6 +54,8 @@ class DataHandlerService
      *
      * The record settings column is an exclude field: this hook checks the
      * editor's permission for it, as DataHandler does for every other field.
+     * The flat columns hold the same settings and follow the same permission.
+     * DataHandler itself does not check them, as they are passthrough fields.
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function processDatamap_preProcessFieldArray(
@@ -73,12 +76,18 @@ class DataHandlerService
             return;
         }
 
+        $mayEditSettings = $this->mayEditField($reference, $table, Configuration::RECORD_SETTINGS_COLUMN);
+
         if (isset($incomingFieldArray[Configuration::RECORD_SETTINGS_COLUMN])) {
-            if ($this->mayEditField($reference, $table, Configuration::RECORD_SETTINGS_COLUMN)) {
+            if ($mayEditSettings) {
                 $this->currentSettings = (array) $incomingFieldArray[Configuration::RECORD_SETTINGS_COLUMN];
             }
 
             unset($incomingFieldArray[Configuration::RECORD_SETTINGS_COLUMN]);
+        }
+
+        if (!$mayEditSettings && !$this->isCopyOfRecord($id, $reference)) {
+            $this->removeFlatColumns($incomingFieldArray, $table);
         }
     }
 
@@ -115,6 +124,30 @@ class DataHandlerService
     }
 
     /**
+     * Values that a user submits for the record to copy or to move. They follow
+     * the permission of the record settings field, before DataHandler passes
+     * them to a nested DataHandler.
+     *
+     * @param array<int|string, mixed>|false|null $pasteUpdate
+     */
+    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
+    public function processCmdmap_preProcess(
+        string $command,
+        string $table,
+        int|string $id,
+        mixed $value,
+        DataHandler $reference,
+        array|false|null &$pasteUpdate,
+    ): void {
+        if (
+            \is_array($pasteUpdate)
+            && !$this->mayEditField($reference, $table, Configuration::RECORD_SETTINGS_COLUMN)
+        ) {
+            $this->removeFlatColumns($pasteUpdate, $table);
+        }
+    }
+
+    /**
      * Whether the backend user of the DataHandler may change the given field:
      * a field the TCA declares as exclude field needs the matching
      * "non_exclude_fields" permission, as DataHandler requires for every
@@ -129,6 +162,30 @@ class DataHandlerService
         $backendUser = $reference->BE_USER;
 
         return $backendUser->isAdmin() || $backendUser->check('non_exclude_fields', $table . ':' . $field);
+    }
+
+    /**
+     * @param array<int|string, mixed> $fieldArray
+     */
+    protected function removeFlatColumns(array &$fieldArray, string $table): void
+    {
+        foreach (Configuration::getFlatColumns($table) as $flatColumns) {
+            foreach ((array) $flatColumns as $flatColumn) {
+                unset($fieldArray[$flatColumn]);
+            }
+        }
+    }
+
+    /**
+     * Whether DataHandler creates this record as a copy or a translation. It
+     * then takes the values from the source record, in a DataHandler of its own.
+     * They have to stay: without them the copy of a restricted record would be
+     * visible to everybody. Values that a user submits for a record to paste
+     * also arrive in a nested DataHandler, but with the uid of the new record.
+     */
+    protected function isCopyOfRecord(string $id, DataHandler $reference): bool
+    {
+        return !MathUtility::canBeInterpretedAsInteger($id) && !$reference->isOuterMostInstance();
     }
 
     /**
