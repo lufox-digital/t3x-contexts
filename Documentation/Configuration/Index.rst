@@ -93,6 +93,14 @@ Per-user context field configuration:
    # Allow specific contexts only
    options.contexts.allowedTypes = ip,domain,getparam
 
+Permission for Context Settings
+===============================
+
+Administrators and editors with the permission for the context settings
+field (an exclude field) can change the context visibility of a page or
+content element. If an editor without this permission imports records from
+an export file, the new records have no context restriction.
+
 Caching Considerations
 ======================
 

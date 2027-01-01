@@ -64,3 +64,5 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1700000003] = [
 // Note: TYPO3 v12/v13 DataHandler still uses SC_OPTIONS hooks, not PSR-14 events
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass']['contexts']
     = Netresearch\Contexts\Service\DataHandlerService::class;
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass']['contexts']
+    = Netresearch\Contexts\Service\DataHandlerService::class;
