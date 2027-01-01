@@ -13,7 +13,7 @@ permissions: {}
 
 jobs:
   security:
-    uses: netresearch/typo3-ci-workflows/.github/workflows/security.yml@main
+    uses: lufox-digital/typo3-ci-workflows/.github/workflows/security.yml@main
     permissions:
       contents: read
       security-events: write
